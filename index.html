@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Террасы, веранды и беседки под ключ</title><meta name="description" content="Строительство деревянных террас, веранд, беседок и хозяйственных блоков.">
-<link rel="stylesheet" href="style.css?v=service-photo-hover"></head><body>
+<link rel="stylesheet" href="style.css?v=service-description"></head><body>
 <header><div class="nav"><a class="brand" href="#">POSTROYMAX</a><nav aria-label="Основное меню"><a href="#">Главная</a><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contact">Контакты</a></nav><a class="cta" href="#contact">Обсудить проект</a></div></header>
 <section class="hero"><div class="hero-inner"><div class="hero-copy"><p class="eyebrow">Строительство и монтаж</p><h1>Террасы, веранды,<br>беседки и хозблоки</h1><p>Создаём удобные деревянные пространства для дома и дачи — по вашим размерам и пожеланиям.</p><a class="cta" href="#contact">Рассчитать стоимость</a></div><div class="hero-portfolio" role="region" aria-label="Портфолио проектов">
   <div class="portfolio-photos">
@@ -15,13 +15,13 @@
   <h2 id="about-title">О нас</h2>
   <p>POSTROYMAX строит деревянные террасы, веранды, беседки и хозяйственные блоки для дома и дачи. Подбираем размеры, материалы и комплектацию под ваш участок и задачи.</p>
 </section>
-<section id="services" class="section"><p class="eyebrow">Что мы строим</p><h2>Наши услуги</h2><div class="services"><article><h3><button type="button" data-estimate="terrace" aria-haspopup="dialog">Террасы</button></h3><p>Открытые деревянные площадки для дома и дачи с настилом, ограждениями и ступенями.</p>
+<section id="services" class="section"><p class="eyebrow">Что мы строим</p><h2>Наши услуги</h2><div class="services"><article><h3><button type="button" data-estimate="terrace" aria-haspopup="dialog">Террасы</button></h3><p><button class="service-description" type="button" data-estimate="terrace" aria-haspopup="dialog">Открытые деревянные площадки для дома и дачи с настилом, ограждениями и ступенями.</button></p>
   <div class="service-examples"><img src="images/postroymax-terrace.webp" alt="Деревянная терраса с лестницей у серого дома" width="1086" height="1448" loading="lazy" decoding="async"></div>
-</article><article><h3><button type="button" data-estimate="veranda" aria-haspopup="dialog">Веранды</button></h3><p>Крытые деревянные пристройки к дому. Возможны открытые и закрытые варианты.</p>
+</article><article><h3><button type="button" data-estimate="veranda" aria-haspopup="dialog">Веранды</button></h3><p><button class="service-description" type="button" data-estimate="veranda" aria-haspopup="dialog">Крытые деревянные пристройки к дому. Возможны открытые и закрытые варианты.</button></p>
   <div class="service-examples"><img src="images/enclosed-veranda.webp" alt="Закрытая деревянная веранда с окнами и ступенями" width="900" height="1200" loading="lazy" decoding="async"></div>
-</article><article><h3><button type="button" data-estimate="gazebo" aria-haspopup="dialog">Беседки</button></h3><p>Уютные беседки для отдыха, семейных встреч и летних вечеров.</p>
+</article><article><h3><button type="button" data-estimate="gazebo" aria-haspopup="dialog">Беседки</button></h3><p><button class="service-description" type="button" data-estimate="gazebo" aria-haspopup="dialog">Уютные беседки для отдыха, семейных встреч и летних вечеров.</button></p>
   <div class="service-examples"><img src="images/gazebo.webp" alt="Деревянная беседка с зелёной крышей" width="900" height="1200" loading="lazy" decoding="async"></div>
-</article><article><h3><button type="button" data-estimate="utility" aria-haspopup="dialog">Хозяйственные блоки</button></h3><p>Практичные постройки для хранения, мастерской и бытовых задач.</p>
+</article><article><h3><button type="button" data-estimate="utility" aria-haspopup="dialog">Хозяйственные блоки</button></h3><p><button class="service-description" type="button" data-estimate="utility" aria-haspopup="dialog">Практичные постройки для хранения, мастерской и бытовых задач.</button></p>
   <div class="service-examples"><img src="images/utility-workshop.webp" alt="Хозяйственный блок с деревянным фасадом и двумя окнами" width="900" height="1200" loading="lazy" decoding="async"></div>
 </article></div></section>
 <dialog id="service-estimate" aria-labelledby="estimate-title">
@@ -76,4 +76,4 @@
 <section id="contact" class="section contact"><div><p class="eyebrow">Обратная связь</p><h2>Свяжитесь с нами</h2><p><strong>MAX</strong> +7 (962) 824-35-40</p>
 <p><strong>Telegram</strong> <a href="https://t.me/Shiryaev04">@Shiryaev04</a></p>
 <p><strong>Телефон для связи</strong> <a href="tel:+79628243540">+7 (962) 824-35-40</a></p></div><form onsubmit="event.preventDefault();alert('Форма пока демонстрационная. Добавим отправку после настройки контактов.');"><label>Ваше имя<input required placeholder="Как к вам обращаться"></label><label>Телефон<input required type="tel" placeholder="+7 ..."></label><label>Что хотите построить?<textarea rows="4" placeholder="Опишите ваш проект"></textarea></label><button class="cta" type="submit">Отправить заявку</button></form></section>
-<footer><span>© <span id="year"></span> POSTROYMAX</span><span>Сайт в разработке</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="portfolio.js?v=gentle-portfolio" defer></script><script src="service-estimates.js?v=veranda-150mm" defer></script></body></html>
+<footer><span>© <span id="year"></span> POSTROYMAX</span><span>Сайт в разработке</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="portfolio.js?v=gentle-portfolio" defer></script><script src="service-estimates.js?v=service-description" defer></script></body></html>

@@ -59,7 +59,7 @@ function updateTotal() {
 for (const button of document.querySelectorAll('[data-estimate]')) {
   button.addEventListener('click', () => {
     estimate = estimates[button.dataset.estimate];
-    document.querySelector('#estimate-title').textContent = button.textContent;
+    document.querySelector('#estimate-title').textContent = button.closest('article').querySelector('h3').textContent.trim();
     document.querySelector('#estimate-details').textContent = estimate.detail;
     sizeSelect.replaceChildren(...estimate.sizes.map(([width, length]) =>
       new Option(width + ' × ' + length + ' м · ' + width * length + ' м²')
