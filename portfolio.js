@@ -5,24 +5,20 @@ let active = 0;
 let timer;
 
 function showNextPhoto() {
+  const nextIndex = (active + 1) % photos.length;
+  const next = photos[nextIndex];
+
+  if (!next.complete || !next.naturalWidth) return;
+
   const previous = photos[active];
-  active = (active + 1) % photos.length;
-  const next = photos[active];
-
-  if (!next.complete || !next.naturalWidth) {
-    active = photos.indexOf(previous);
-    return;
-  }
-
   previous.classList.remove('is-entering');
   previous.classList.add('is-leaving');
   previous.setAttribute('aria-hidden', 'true');
 
+  next.classList.remove('is-leaving');
   next.removeAttribute('aria-hidden');
   next.classList.add('is-entering');
-  next.addEventListener('animationend', () => {
-    previous.classList.remove('is-leaving');
-  }, { once: true });
+  active = nextIndex;
 }
 
 function updatePlayback() {
