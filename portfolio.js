@@ -1,47 +1,37 @@
-const portfolio = document.querySelector('.hero-portfolio');
+const portfolio = document.querySelector('.portfolio-photos');
 const photos = [...portfolio.querySelectorAll('.hero-photo')];
-const controls = portfolio.querySelector('.portfolio-controls');
-const playButton = controls.querySelector('[data-play]');
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let active = 0;
-let playing = !motionPreference.matches;
 let timer;
 
-function showPhoto(step) {
-  photos[active].setAttribute('aria-hidden', 'true');
-  active = (active + step + photos.length) % photos.length;
-  photos[active].removeAttribute('aria-hidden');
+function showNextPhoto() {
+  const previous = photos[active];
+  active = (active + 1) % photos.length;
+  const next = photos[active];
+
+  if (!next.complete || !next.naturalWidth) {
+    active = photos.indexOf(previous);
+    return;
+  }
+
+  previous.classList.remove('is-entering');
+  previous.classList.add('is-leaving');
+  previous.setAttribute('aria-hidden', 'true');
+
+  next.removeAttribute('aria-hidden');
+  next.classList.add('is-entering');
+  next.addEventListener('animationend', () => {
+    previous.classList.remove('is-leaving');
+  }, { once: true });
 }
 
 function updatePlayback() {
   window.clearInterval(timer);
-  playButton.textContent = playing ? 'Пауза' : 'Воспроизвести';
-
-  if (playing && !document.hidden) {
-    timer = window.setInterval(() => showPhoto(1), 5000);
+  if (!document.hidden && !reducedMotion.matches) {
+    timer = window.setInterval(showNextPhoto, 5000);
   }
 }
 
-for (const button of controls.querySelectorAll('[data-step]')) {
-  button.addEventListener('click', () => {
-    playing = false;
-    showPhoto(Number(button.dataset.step));
-    updatePlayback();
-  });
-}
-
-playButton.addEventListener('click', () => {
-  playing = !playing;
-  updatePlayback();
-});
-
-motionPreference.addEventListener('change', (event) => {
-  if (event.matches) {
-    playing = false;
-    updatePlayback();
-  }
-});
-
+reducedMotion.addEventListener('change', updatePlayback);
 document.addEventListener('visibilitychange', updatePlayback);
-controls.hidden = false;
 updatePlayback();
