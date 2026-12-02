@@ -24,7 +24,7 @@ function showNextPhoto() {
 function updatePlayback() {
   window.clearInterval(timer);
   if (!document.hidden && !reducedMotion.matches) {
-    timer = window.setInterval(showNextPhoto, 3180);
+    timer = window.setInterval(showNextPhoto, 3400);
   }
 }
 
