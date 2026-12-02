@@ -17,3 +17,25 @@ category.addEventListener('change', () => {
   moreProjects.open = filter ? true : wasExpanded;
   moreProjects.hidden = !projects.some((project) => moreProjects.contains(project) && !project.hidden);
 });
+
+const photoViewer = document.querySelector('#project-photo-viewer');
+const photoScroll = photoViewer.querySelector('.project-photo-scroll');
+const enlargedPhoto = photoScroll.querySelector('img');
+
+works.addEventListener('click', (event) => {
+  const trigger = event.target.closest('.project-photo');
+  if (!trigger) return;
+
+  const thumbnail = trigger.querySelector('img');
+  const { width, height } = thumbnail.getBoundingClientRect();
+  enlargedPhoto.src = thumbnail.currentSrc || thumbnail.src;
+  enlargedPhoto.alt = thumbnail.alt;
+  enlargedPhoto.style.width = `${width * 2}px`;
+  enlargedPhoto.style.height = `${height * 2}px`;
+  photoViewer.showModal();
+  photoScroll.scrollTo(0, 0);
+});
+
+photoViewer.addEventListener('click', (event) => {
+  if (event.target === photoViewer) photoViewer.close();
+});
