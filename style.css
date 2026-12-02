@@ -232,3 +232,23 @@ header .nav>.cta{padding:10px 18px}
   object-fit: cover;
   border-radius: 5px;
 }
+
+.more-projects summary {
+  width: fit-content;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: #31543e;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more-projects .project-list {
+  margin-top: 20px;
+}
+.more-projects .projects-hide,
+.more-projects[open] .projects-show {
+  display: none;
+}
+.more-projects[open] .projects-hide {
+  display: inline;
+}
