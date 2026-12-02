@@ -206,3 +206,29 @@ header .nav>.cta{padding:10px 18px}
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.project-list {
+  display: grid;
+  gap: 20px;
+}
+.project-row {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
+  background: #fff;
+  border-radius: 5px;
+}
+.project-row h3 {
+  margin: 0 0 14px;
+}
+.project-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+.project-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}
