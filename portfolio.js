@@ -5,8 +5,23 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let active = 0;
 let timer;
 
-function updateBackdrop(photo) {
-  hero.style.setProperty('--hero-backdrop', `url("${photo.src}")`);
+const backdropLayer = document.createElement('div');
+backdropLayer.className = 'hero-backdrops';
+backdropLayer.setAttribute('aria-hidden', 'true');
+const backdrops = photos.map((photo, index) => {
+  const backdrop = document.createElement('div');
+  backdrop.className = index === active ? 'hero-backdrop is-current' : 'hero-backdrop';
+  backdrop.style.setProperty('--hero-backdrop', `url("${photo.src}")`);
+  return backdrop;
+});
+backdropLayer.append(...backdrops);
+hero.prepend(backdropLayer);
+
+function swapLayers(previous, next) {
+  previous.classList.remove('is-entering');
+  previous.classList.add('is-leaving');
+  next.classList.remove('is-leaving');
+  next.classList.add('is-entering');
 }
 
 function showNextPhoto() {
@@ -16,25 +31,23 @@ function showNextPhoto() {
   if (!next.complete || !next.naturalWidth) return;
 
   const previous = photos[active];
-  previous.classList.remove('is-entering');
-  previous.classList.add('is-leaving');
+  swapLayers(previous, next);
   previous.setAttribute('aria-hidden', 'true');
-
-  next.classList.remove('is-leaving');
   next.removeAttribute('aria-hidden');
-  next.classList.add('is-entering');
+
+  swapLayers(backdrops[active], backdrops[nextIndex]);
+  backdrops[active].classList.remove('is-current');
+  backdrops[nextIndex].classList.add('is-current');
   active = nextIndex;
-  updateBackdrop(next);
 }
 
 function updatePlayback() {
   window.clearInterval(timer);
   if (!document.hidden && !reducedMotion.matches) {
-    timer = window.setInterval(showNextPhoto, 3400);
+    timer = window.setInterval(showNextPhoto, 4900);
   }
 }
 
 reducedMotion.addEventListener('change', updatePlayback);
 document.addEventListener('visibilitychange', updatePlayback);
-updateBackdrop(photos[active]);
 updatePlayback();
