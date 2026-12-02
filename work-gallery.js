@@ -27,7 +27,7 @@ works.addEventListener('click', (event) => {
   if (!trigger) return;
 
   const thumbnail = trigger.querySelector('img');
-  const { width, height } = thumbnail.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = thumbnail;
   enlargedPhoto.src = thumbnail.currentSrc || thumbnail.src;
   enlargedPhoto.alt = thumbnail.alt;
   enlargedPhoto.style.width = `${width * 2}px`;
