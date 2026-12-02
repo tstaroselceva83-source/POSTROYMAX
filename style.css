@@ -52,20 +52,20 @@ header .nav>.cta{padding:10px 18px}
   visibility: visible;
 }
 .portfolio-photos .hero-photo.is-entering {
-  animation: portfolio-enter 300ms linear both;
+  animation: portfolio-enter 180ms linear both;
 }
 .portfolio-photos .hero-photo.is-leaving {
-  animation: portfolio-exit 300ms linear both;
+  animation: portfolio-exit 180ms linear both;
 }
 @keyframes portfolio-enter {
   from { transform: translate(110%, 15%) rotate(24deg); }
-  55% { transform: translate(38%, -4%) rotate(8deg); }
+  55% { transform: translate(49.5%, -4%) rotate(10.8deg); }
   to { transform: translate(0, 0) rotate(0); }
 }
 @keyframes portfolio-exit {
-  from { visibility: visible; transform: translate(0, 0) rotate(0); }
-  55% { transform: translate(-57%, 20%) rotate(-16deg); }
-  to { visibility: hidden; transform: translate(-120%, 75%) rotate(-35deg); }
+  from { visibility: visible; transform: translate(0, 0) rotate(0); filter: blur(0); }
+  55% { transform: translate(-66%, 20%) rotate(-19.25deg); filter: blur(4px); }
+  to { visibility: hidden; transform: translate(-120%, 75%) rotate(-35deg); filter: blur(18px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-photos .hero-photo.is-entering,
