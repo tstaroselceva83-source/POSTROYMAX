@@ -1,9 +1,21 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Террасы, веранды и беседки под ключ</title><meta name="description" content="Строительство деревянных террас, веранд, беседок и хозяйственных блоков.">
-<link rel="stylesheet" href="style.css?v=terrace-photo"></head><body>
+<link rel="stylesheet" href="style.css?v=portfolio"></head><body>
 <header><div class="nav"><a class="brand" href="#">POSTROYMAX</a><nav aria-label="Основное меню"><a href="#">Главная</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contact">Контакты</a></nav><a class="cta" href="#contact">Обсудить проект</a></div></header>
-<section class="hero"><div class="hero-inner"><div class="hero-copy"><p class="eyebrow">Строительство и монтаж</p><h1>Террасы, веранды,<br>беседки и хозблоки</h1><p>Создаём удобные деревянные пространства для дома и дачи — по вашим размерам и пожеланиям.</p><a class="cta" href="#contact">Рассчитать стоимость</a></div><img class="hero-photo" src="images/postroymax-terrace.webp" alt="Деревянная терраса с лестницей у серого дома" width="1086" height="1448" fetchpriority="high"></div></section>
+<section class="hero"><div class="hero-inner"><div class="hero-copy"><p class="eyebrow">Строительство и монтаж</p><h1>Террасы, веранды,<br>беседки и хозблоки</h1><p>Создаём удобные деревянные пространства для дома и дачи — по вашим размерам и пожеланиям.</p><a class="cta" href="#contact">Рассчитать стоимость</a></div><div class="hero-portfolio" role="region" aria-label="Портфолио проектов">
+  <div class="portfolio-photos">
+    <img class="hero-photo" src="images/postroymax-terrace.webp" alt="Деревянная терраса с лестницей у серого дома" width="1086" height="1448" fetchpriority="high">
+    <img class="hero-photo" src="images/gazebo.webp" alt="Деревянная беседка с зелёной крышей" width="900" height="1200" aria-hidden="true">
+    <img class="hero-photo" src="images/veranda.webp" alt="Деревянная веранда с реечным ограждением" width="900" height="1200" aria-hidden="true">
+    <img class="hero-photo" src="images/covered-deck.webp" alt="Крытая деревянная терраса в процессе строительства" width="900" height="1200" aria-hidden="true">
+  </div>
+  <div class="portfolio-controls" hidden>
+    <button type="button" data-step="-1" aria-label="Предыдущая фотография">‹</button>
+    <button type="button" data-play>Пауза</button>
+    <button type="button" data-step="1" aria-label="Следующая фотография">›</button>
+  </div>
+</div></div></section>
 <section id="services" class="section"><p class="eyebrow">Что мы строим</p><h2>Наши услуги</h2><div class="services"><article><h3>Террасы и веранды</h3><p>Открытые и закрытые конструкции, навесы, ограждения и ступени.</p></article><article><h3>Беседки</h3><p>Уютные беседки для отдыха, семейных встреч и летних вечеров.</p></article><article><h3>Хозяйственные блоки</h3><p>Практичные постройки для хранения, мастерской и бытовых задач.</p></article></div></section>
 <section id="works" class="section works"><p class="eyebrow">Фото проектов</p><h2>Работы, которые говорят сами за себя</h2><p class="intro">Примеры выполненных деревянных конструкций. Галерею можно дополнить новыми фотографиями.</p><div class="gallery"><figure><img src="images/work-1.jpg" alt="Строительная работа — фото 1" loading="lazy"><figcaption>Наш проект #1</figcaption></figure>
 <figure><img src="images/work-2.jpg" alt="Строительная работа — фото 2" loading="lazy"><figcaption>Наш проект #2</figcaption></figure>
@@ -14,4 +26,4 @@
 <figure><img src="images/work-7.jpg" alt="Строительная работа — фото 7" loading="lazy"><figcaption>Наш проект #7</figcaption></figure></div></section>
 <section class="banner"><h2>Есть идея для вашего участка?</h2><p>Расскажите, что хотите построить — обсудим размеры, материалы и варианты реализации.</p><a class="cta" href="#contact">Связаться с нами</a></section>
 <section id="contact" class="section contact"><div><p class="eyebrow">Обратная связь</p><h2>Свяжитесь с нами</h2><p>Здесь добавим телефон, WhatsApp, Telegram и другие данные для связи.</p></div><form onsubmit="event.preventDefault();alert('Форма пока демонстрационная. Добавим отправку после настройки контактов.');"><label>Ваше имя<input required placeholder="Как к вам обращаться"></label><label>Телефон<input required type="tel" placeholder="+7 ..."></label><label>Что хотите построить?<textarea rows="4" placeholder="Опишите ваш проект"></textarea></label><button class="cta" type="submit">Отправить заявку</button></form></section>
-<footer><span>© <span id="year"></span> POSTROYMAX</span><span>Сайт в разработке</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+<footer><span>© <span id="year"></span> POSTROYMAX</span><span>Сайт в разработке</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="portfolio.js" defer></script></body></html>
