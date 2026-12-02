@@ -83,24 +83,11 @@ header .nav>.cta{padding:10px 18px}
 .hero-backdrop.is-current {
   position: absolute;
 }
-.portfolio-photos .is-entering {
-  animation: portfolio-slide-in 900ms ease-in-out both;
-}
-.portfolio-photos .is-leaving {
-  animation: portfolio-slide-out 900ms ease-in-out both;
-}
-@keyframes portfolio-slide-in {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
-@keyframes portfolio-slide-out {
-  0% { visibility: visible; opacity: 1; transform: translateX(0); }
-  45% { opacity: .85; }
-  100% { visibility: hidden; opacity: 0; transform: translateX(-100%); }
-}
+.portfolio-photos .is-entering,
 .hero-backdrop.is-entering {
   animation: portfolio-fade 900ms ease-in-out both;
 }
+.portfolio-photos .is-leaving,
 .hero-backdrop.is-leaving {
   animation: portfolio-hold 900ms step-end both;
 }
