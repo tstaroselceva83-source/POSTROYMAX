@@ -24,10 +24,11 @@ function showNextPhoto() {
 function updatePlayback() {
   window.clearInterval(timer);
   if (!document.hidden && !reducedMotion.matches) {
-    timer = window.setInterval(showNextPhoto, 5000);
+    timer = window.setInterval(showNextPhoto, 300);
   }
 }
 
 reducedMotion.addEventListener('change', updatePlayback);
 document.addEventListener('visibilitychange', updatePlayback);
+if (!document.hidden && !reducedMotion.matches) showNextPhoto();
 updatePlayback();
