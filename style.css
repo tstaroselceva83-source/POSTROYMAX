@@ -365,7 +365,7 @@ header .header-actions > .cta{padding:10px 18px}
   }
 
   .project-photo:hover img {
-    transform: scale(2.5);
+    transform: translate(var(--photo-center-x, 0px), var(--photo-center-y, 0px)) scale(1.75);
     box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
   }
 }
