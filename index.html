@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Террасы, веранды и беседки под ключ</title><meta name="description" content="Строительство деревянных террас, веранд, беседок и хозяйственных блоков.">
-<link rel="stylesheet" href="style.css?v=photo-hover-175"></head><body>
+<link rel="stylesheet" href="style.css?v=works-filters"></head><body>
 <header><div class="nav"><a class="brand" href="#">POSTROYMAX</a><nav aria-label="Основное меню"><a href="#">Главная</a><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contact">Контакты</a></nav><div class="header-actions">
   <div class="header-socials" role="group" aria-label="Мессенджеры">
     <a class="header-social" href="https://t.me/Shiryaev04" aria-label="Написать в Telegram" title="Telegram">
@@ -67,14 +67,13 @@
   <p class="eyebrow">Фото проектов</p>
   <h2 id="works-title">Наши работы</h2>
   <p class="intro">Примеры выполненных деревянных конструкций.</p>
-  <label class="project-filter" hidden>
-    Категория
-    <select id="project-category">
-      <option value="">Все работы</option>
-      <option value="terrace">Террасы</option>
-      <option value="veranda">Веранды</option>
-    </select>
-  </label>
+  <div class="project-filter" role="group" aria-label="Категория работ" hidden>
+    <button type="button" data-filter="" aria-pressed="true">Все работы</button>
+    <button type="button" data-filter="terrace" aria-pressed="false">Терраса</button>
+    <button type="button" data-filter="veranda" aria-pressed="false">Веранда</button>
+    <button type="button" data-filter="gazebo" aria-pressed="false">Беседка</button>
+    <button type="button" data-filter="utility" aria-pressed="false">Хозблок</button>
+  </div>
   <div class="project-list">
   <article class="project-row" id="project-1" data-project-category="veranda">
     <h3>Проект №1. Закрытая деревянная пристройка</h3>
@@ -137,6 +136,20 @@
       <button type="button" class="project-photo" aria-haspopup="dialog"><img src="images/projects/vtv.webp" alt="Веранда с деревянной обшивкой и двускатной крышей" loading="lazy" decoding="async"></button>
     </div>
   </article>
+  <article class="project-row" id="project-8" data-project-category="gazebo">
+    <h3>Проект №8. Деревянная беседка</h3>
+    <p class="project-category">Беседки</p>
+    <div class="project-photos">
+      <button type="button" class="project-photo" aria-haspopup="dialog"><img src="images/gazebo.webp" alt="Беседка из дерева с зелёной крышей" loading="lazy" decoding="async"></button>
+    </div>
+  </article>
+  <article class="project-row" id="project-9" data-project-category="utility">
+    <h3>Проект №9. Мастерская с деревянным фасадом</h3>
+    <p class="project-category">Хозяйственные блоки</p>
+    <div class="project-photos">
+      <button type="button" class="project-photo" aria-haspopup="dialog"><img src="images/utility-workshop.webp" alt="Хозблок с деревянным фасадом и двумя окнами" loading="lazy" decoding="async"></button>
+    </div>
+  </article>
     </div>
   </details>
   </div>
@@ -145,9 +158,8 @@
   <form method="dialog"><button type="submit" aria-label="Закрыть фотографию" autofocus>×</button></form>
   <div class="project-photo-scroll" tabindex="0" aria-label="Фотография, увеличенная до 200%"><img alt=""></div>
 </dialog>
-<section class="banner"><h2>Есть идея для вашего участка?</h2><p>Расскажите, что хотите построить — обсудим размеры, материалы и варианты реализации.</p><a class="cta" href="#contact">Связаться с нами</a></section>
 <section id="contact" class="section contact"><div><p class="eyebrow">Обратная связь</p><h2>Свяжитесь с нами</h2><p><strong>MAX</strong> +7 (962) 824-35-40</p>
 <p><strong>Telegram</strong> <a href="https://t.me/Shiryaev04">@Shiryaev04</a></p>
 <p><strong>WhatsApp</strong> <a href="https://wa.me/79628243540">+7 (962) 824-35-40</a></p>
 <p><strong>Телефон для связи</strong> <a href="tel:+79628243540">+7 (962) 824-35-40</a></p></div><form onsubmit="event.preventDefault();alert('Форма пока демонстрационная. Добавим отправку после настройки контактов.');"><label>Ваше имя<input required placeholder="Как к вам обращаться"></label><label>Телефон<input required type="tel" placeholder="+7 ..."></label><label>Что хотите построить?<textarea rows="4" placeholder="Опишите ваш проект"></textarea></label><button class="cta" type="submit">Отправить заявку</button></form></section>
-<footer><span>© <span id="year"></span> POSTROYMAX</span><span>Сайт в разработке</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="portfolio.js?v=gentle-portfolio" defer></script><script src="service-estimates.js?v=service-card" defer></script><script src="work-gallery.js?v=photo-hover-175" defer></script></body></html>
+<footer><span>© <span id="year"></span> POSTROYMAX</span><span>Сайт в разработке</span></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="portfolio.js?v=gentle-portfolio" defer></script><script src="service-estimates.js?v=service-card" defer></script><script src="work-gallery.js?v=works-filters" defer></script></body></html>

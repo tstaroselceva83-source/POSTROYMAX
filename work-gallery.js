@@ -1,12 +1,17 @@
 const works = document.querySelector('#works');
-const category = works.querySelector('#project-category');
+const filters = works.querySelector('.project-filter');
 const moreProjects = works.querySelector('.more-projects');
 const projects = [...works.querySelectorAll('[data-project-category]')];
 let wasExpanded = moreProjects.open;
 
-category.closest('label').hidden = false;
-category.addEventListener('change', () => {
-  const filter = category.value;
+filters.hidden = false;
+filters.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-filter]');
+  if (!button) return;
+  const filter = button.dataset.filter;
+  for (const option of filters.querySelectorAll('[data-filter]')) {
+    option.setAttribute('aria-pressed', String(option === button));
+  }
   const summary = moreProjects.querySelector('summary');
 
   if (!summary.hidden) wasExpanded = moreProjects.open;
@@ -40,13 +45,3 @@ photoViewer.addEventListener('click', (event) => {
   if (event.target === photoViewer) photoViewer.close();
 });
 
-works.querySelectorAll('.project-photo').forEach((trigger) => {
-  trigger.addEventListener('pointerenter', () => {
-    const { left, top, width, height } = trigger.getBoundingClientRect();
-    const centerX = document.documentElement.clientWidth / 2;
-    const centerY = document.documentElement.clientHeight / 2;
-
-    trigger.style.setProperty('--photo-center-x', `${centerX - left - width / 2}px`);
-    trigger.style.setProperty('--photo-center-y', `${centerY - top - height / 2}px`);
-  });
-});

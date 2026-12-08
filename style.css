@@ -324,9 +324,21 @@ header .header-actions > .cta{padding:10px 18px}
   margin-bottom: 20px;
 }
 
-.project-filter select {
-  width: auto;
-  min-width: 10rem;
+.project-filter {
+  flex-wrap: wrap;
+}
+.project-filter button {
+  padding: 9px 14px;
+  border: 1px solid #553729;
+  border-radius: 4px;
+  background: #fff;
+  color: #553729;
+  font: inherit;
+  cursor: pointer;
+}
+.project-filter button[aria-pressed="true"] {
+  background: #553729;
+  color: #fff;
 }
 
 .project-category {
@@ -365,7 +377,7 @@ header .header-actions > .cta{padding:10px 18px}
   }
 
   .project-photo:hover img {
-    transform: translate(var(--photo-center-x, 0px), var(--photo-center-y, 0px)) scale(1.75);
+    transform: scale(1.05);
     box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
   }
 }
