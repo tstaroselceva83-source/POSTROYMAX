@@ -428,3 +428,12 @@ header .header-actions > .cta{padding:10px 18px}
   max-width: none;
   object-fit: contain;
 }
+
+.project-filter button[aria-pressed="true"] {
+  transform: scale(1.05);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-filter button {
+    transition: transform 180ms ease;
+  }
+}
