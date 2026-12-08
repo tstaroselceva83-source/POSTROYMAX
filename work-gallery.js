@@ -45,3 +45,13 @@ photoViewer.addEventListener('click', (event) => {
   if (event.target === photoViewer) photoViewer.close();
 });
 
+works.querySelectorAll('.project-photo').forEach((trigger) => {
+  trigger.addEventListener('pointerenter', () => {
+    const { left, top, width, height } = trigger.getBoundingClientRect();
+    const centerX = document.documentElement.clientWidth / 2;
+    const centerY = document.documentElement.clientHeight / 2;
+
+    trigger.style.setProperty('--photo-center-x', `${centerX - left - width / 2}px`);
+    trigger.style.setProperty('--photo-center-y', `${centerY - top - height / 2}px`);
+  });
+});
