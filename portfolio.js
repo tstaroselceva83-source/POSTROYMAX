@@ -11,11 +11,31 @@ backdropLayer.setAttribute('aria-hidden', 'true');
 const backdrops = photos.map((photo, index) => {
   const backdrop = document.createElement('div');
   backdrop.className = index === active ? 'hero-backdrop is-current' : 'hero-backdrop';
-  backdrop.style.setProperty('--hero-backdrop', `url("${photo.src}")`);
+  if (index === active) setBackdrop(backdrop, photo);
   return backdrop;
 });
 backdropLayer.append(...backdrops);
 hero.prepend(backdropLayer);
+
+function setBackdrop(backdrop, photo) {
+  backdrop.style.setProperty('--hero-backdrop', `url("${photo.currentSrc || photo.src}")`);
+}
+
+function prepareNextPhoto() {
+  for (let step = 1; step < photos.length; step++) {
+    const index = (active + step) % photos.length;
+    const photo = photos[index];
+
+    if (photo.dataset.src) {
+      photo.src = photo.dataset.src;
+      delete photo.dataset.src;
+      return index;
+    }
+
+    if (!photo.complete || photo.naturalWidth) return index;
+  }
+  return -1;
+}
 
 function swapLayers(previous, next) {
   previous.classList.remove('is-entering');
@@ -25,7 +45,8 @@ function swapLayers(previous, next) {
 }
 
 function showNextPhoto() {
-  const nextIndex = (active + 1) % photos.length;
+  const nextIndex = prepareNextPhoto();
+  if (nextIndex < 0) return;
   const next = photos[nextIndex];
 
   if (!next.complete || !next.naturalWidth) return;
@@ -35,15 +56,18 @@ function showNextPhoto() {
   previous.setAttribute('aria-hidden', 'true');
   next.removeAttribute('aria-hidden');
 
+  setBackdrop(backdrops[nextIndex], next);
   swapLayers(backdrops[active], backdrops[nextIndex]);
   backdrops[active].classList.remove('is-current');
   backdrops[nextIndex].classList.add('is-current');
   active = nextIndex;
+  prepareNextPhoto();
 }
 
 function updatePlayback() {
   window.clearInterval(timer);
   if (!document.hidden && !reducedMotion.matches) {
+    prepareNextPhoto();
     timer = window.setInterval(showNextPhoto, 4900);
   }
 }
