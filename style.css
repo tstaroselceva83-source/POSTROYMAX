@@ -437,3 +437,9 @@ header .header-actions > .cta{padding:10px 18px}
     transition: transform 180ms ease;
   }
 }
+
+.more-projects[open] > summary:not([hidden]) {
+  position: sticky;
+  top: 110px;
+  z-index: 4;
+}
